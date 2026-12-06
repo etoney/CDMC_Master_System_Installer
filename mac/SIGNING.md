@@ -1,8 +1,12 @@
 # Signing and notarizing the Mac installer
 
-The build already signs and notarizes the Mac installer. It only needs six secrets in this repo's
-**Settings > Secrets and variables > Actions**. Until they're there, the Sign and Notarize steps are skipped and the
-`.pkg` ships unsigned.
+The build signs and notarizes the Mac installer with six secrets in this repo's
+**Settings > Secrets and variables > Actions**. They are set (December 2026), and the first signed build was accepted by
+Apple and stapled. If they are ever removed, the Sign and Notarize steps are skipped and the `.pkg` ships unsigned.
+
+The same six secrets, with the same names, also sign the standalone installers in etoney/torment and etoney/possessed.
+Each repo needs its own copy, and the values must match exactly: a wrong `MACOS_CERT_PASSWORD` shows up as
+`MAC verification failed during PKCS12 import (wrong password?)` in the Sign step.
 
 | Secret | What it holds |
 |---|---|
@@ -99,7 +103,9 @@ codesign -dv --verbose=2 "<its name>.vst3" 2>&1 | grep -E "Authority=Developer I
 
 It should show `flags=0x10000(runtime)` and `Authority=Developer ID Application: ...`.
 
-Once that all checks out, the "isn't signed by Apple yet" Mac line can come out of the user guide.
+To read Apple's notarization log yourself, use the same key as CI:
+`xcrun notarytool log <submission id> --key AuthKey_XXXXXXXXXX.p8 --key-id <Key ID> --issuer <Issuer ID>`.
+A 401 means the Key ID, Issuer ID and .p8 don't belong together (or the key was revoked).
 
 ## When a certificate expires
 
