@@ -77,6 +77,5 @@ SIGN=()
 # the identity lives outside build-mac/, which is cleared above (keeping it there left the .pkg unsigned)
 if [ -f build-sign/installer-identity ]; then SIGN=(--sign "$(cat build-sign/installer-identity)" --keychain "$(cat build-sign/keychain)" --timestamp); fi
 productbuild --distribution build-mac/distribution.xml --resources build-mac/resources --package-path build-mac/pkgs ${SIGN[@]+"${SIGN[@]}"} "$OUT"
-if [ ${#SIGN[@]} -gt 0 ]; then pkgutil --check-signature "$OUT"; fi
 ls -la "$OUT"
 if [ ${#SIGN[@]} -gt 0 ]; then pkgutil --check-signature "$OUT"; fi
