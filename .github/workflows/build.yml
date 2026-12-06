@@ -60,6 +60,7 @@ jobs:
       - name: Test-install it on this Mac
         run: bash mac/test-install.sh
       - name: Publish to downloads-macos
+        if: github.ref == 'refs/heads/main'   # branch runs build and test, but publish nothing
         shell: bash
         run: |
           set -e
@@ -122,6 +123,7 @@ jobs:
           if (-not (Test-Path "$app\Guides\Mix System User Guide.pdf")) { Write-Host "::error::guide missing"; $fail = 1 }
           exit $fail
       - name: Publish to downloads-windows
+        if: github.ref == 'refs/heads/main'   # branch runs build and test, but publish nothing
         shell: bash
         run: |
           set -e
@@ -147,6 +149,7 @@ jobs:
   # every version is kept: one GitHub release per package version, with both installers and what's inside
   release:
     needs: [version, macos, windows]
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}", PKG_VER: "${{ needs.version.outputs.ver }}" }
     steps:

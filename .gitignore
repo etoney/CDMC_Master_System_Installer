@@ -5,3 +5,5 @@ build-win/
 *.pkg
 *.exe
 versions-*.txt
+build-sign/
+notary*.json
