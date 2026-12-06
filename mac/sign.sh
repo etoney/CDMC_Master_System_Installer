@@ -4,7 +4,7 @@
 #   MACOS_CERT_INSTALLER_P12  base64 of the "Developer ID Installer" certificate + key (.p12)
 #   MACOS_CERT_PASSWORD       the password the .p12 files were exported with
 # Makes a throwaway keychain, signs every plug-in bundle in stage/macOS with the hardened runtime and a
-# secure timestamp (what notarization needs), and writes the installer identity to build-mac/installer-identity.
+# secure timestamp (what notarization needs), and writes the installer identity to build-sign/ (build.sh starts by clearing build-mac/).
 set -euo pipefail
 KC="$RUNNER_TEMP/cdmc-signing.keychain-db"
 KCPW=$(openssl rand -hex 16)
@@ -29,6 +29,6 @@ find stage/macOS -maxdepth 3 \( -name "*.vst3" -o -name "*.component" \) -prune 
   codesign --verify --deep --strict "$b"
   echo "  signed $(basename "$b")"
 done
-mkdir -p build-mac
-echo "$INST_ID" > build-mac/installer-identity
-echo "$KC" > build-mac/keychain
+mkdir -p build-sign
+echo "$INST_ID" > build-sign/installer-identity
+echo "$KC" > build-sign/keychain
