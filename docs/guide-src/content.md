@@ -65,10 +65,10 @@ Unzip the download (one for macOS, one for Windows) and open the installer insid
 | Plugins | VST3 in /Library/Audio/Plug-Ins/VST3, AU in /Library/Audio/Plug-Ins/Components (universal: Apple Silicon and Intel, macOS 11 or later) | VST3 in C:\Program Files\Common Files\VST3 (64-bit) |
 | Guides | /Applications/Castle Danger Music Company/Guides | C:\Program Files\Castle Danger Music Company\Guides |
 
-- **Mac:** the installer isn't signed by Apple yet, so the first double-click is blocked. Open **System Settings > Privacy & Security**, scroll to the message about the installer and click **Open Anyway**, then confirm with your password or Touch ID. The installer clears the "downloaded from the internet" flag and resets the Audio Unit cache for you.
-- **Windows:** the installer isn't code-signed yet either. If SmartScreen says it protected your PC, click **More info**, then **Run anyway**.
+- **Mac:** the installer is signed with Castle Danger Music Company's Apple Developer ID and notarized by Apple, so it opens with a double-click, with no Privacy & Security step and no Terminal. It installs VST3 and Audio Unit plug-ins only (no standalone apps), clears the "downloaded from the internet" flag and resets the Audio Unit cache for you.
+- **Windows:** the installer isn't code-signed yet. It installs the VST3 plug-ins only (no standalone apps). If SmartScreen says it protected your PC, click **More info**, then **Run anyway**.
 
-Quit your DAW before installing, then rescan plugins when you reopen it. To update, run the newer installer over the old one. To remove the Mix System on Windows, use Settings > Apps.
+Quit your DAW before installing, then rescan plugins when you reopen it. To update, run the newer installer over the old one. To remove the Mix System on Windows, use Settings > Apps (or "Uninstall the Mix System" in the Start menu).
 
 ### Where each plugin goes
 

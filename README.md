@@ -5,10 +5,12 @@ Dominatrix, Dead Air, Flatliner and Low Blow.
 
 - **macOS**: `CDMC_master_system_installer-macOS.pkg` (branch `downloads-macos`). Plug-ins to `/Library/Audio/Plug-Ins`,
   guides to `/Applications/Castle Danger Music Company/Guides`. Clears the quarantine flag on what it installs and
-  resets the AU cache. No Terminal needed; unsigned for now,
-  so the first open needs **System Settings > Privacy & Security > Open Anyway**.
+  resets the AU cache. No Terminal needed. VST3 and AU only, no standalone apps. Signed with Developer ID and
+  notarized by Apple (see [mac/SIGNING.md](mac/SIGNING.md)), so it opens with a double-click: no Open Anyway step.
+  If the Apple secrets are ever removed, the Sign and Notarize steps are skipped and the .pkg ships unsigned.
 - **Windows**: `CDMC_master_system_installer-Windows.exe` (branch `downloads-windows`), Inno Setup. VST3 to
-  `C:\Program Files\Common Files\VST3`, guides to `C:\Program Files\Castle Danger Music Company\Guides`.
+  `C:\Program Files\Common Files\VST3`, guides to `C:\Program Files\Castle Danger Music Company\Guides`. Not code-signed, so
+  SmartScreen may ask once (More info > Run anyway). Remove it with Settings > Apps.
 
 CI (`.github/workflows/build.yml`) downloads the newest zip of each plugin from its own repo's download branch
 (`plugins.txt` lists them), builds both installers, **installs them on the CI Mac and PC to check every plugin lands**, and
