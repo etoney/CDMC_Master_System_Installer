@@ -77,7 +77,7 @@ Quit your DAW before installing, then rescan plugins when you reopen it. To upda
 - **Not on buses.** Leave The Servant and the track plugins off your drum bus, vocal bus and other groups: the tracks inside already have their own. The Master spots a Servant on a bus, leaves it out and tells you to take it off; it never holds up UPDATE. That goes for Flatliner too: it belongs on the tracks.
 - **Guitar and bass tracks** with amp noise: Dead Air, right after the amp sim and before The Servant, reverb and delay.
 - **The lead vocal** (or another lead that jumps in level): Flatliner on each of its tracks, applied to the clip (ARA) or first on the track. When the lead is spread over several tracks (doubles, comps), each track gets its own Flatliner and The Master sets them together, so the parts on different tracks meet at one level. Backing vocals that jump around get a Flatliner on each of their tracks too, set to a gentle ride (RANGE 3 dB).
-- **The bass track**: Low Blow, with the kick sent to its sidechain input. In Fender Studio Pro, click the sidechain button in Low Blow's window and pick the kick track.
+- **The bass track**: Low Blow, with the kick sent to its sidechain input (in most DAWs, a sidechain button or menu in the plugin window, where you pick the kick track).
 - **Tracks that hide the lead vocal** (usually the guitars): The Freak, after The Servant, with the lead vocal sent to its sidechain. Three or more guitars: one Freak on a guitar bus (name it "Guitar Bus" or "Rhythm GTR Bus") instead of one per track. See UNMASK below.
 - **Drum tracks** whose hits make the mix's peaks: Cutthroat, after The Servant. **A thin bass**: Dominatrix, after The Servant (before Low Blow). The Master asks for these when the mix needs them.
 
@@ -270,7 +270,7 @@ Two parts that play at the same time in the same range hide each other. A wall o
 
 **What The Master measures.** From what the Servants report, it finds the lead vocal's two main ranges, how loud each other track is there against the vocal, and how often they play together. A track that sits within 6 dB of the vocal in one of its ranges (or above it), and plays during at least 30% of the vocal's lines, has to make room. A guitar solo that only plays between the lines doesn't.
 
-**The dynamic pocket (The Freak).** Put The Freak on that track after The Servant, or on a bus that carries several of them, and send the lead vocal (or the lead vocal bus) to The Freak's sidechain. In Studio Pro, click the sidechain button in The Freak's window and pick the vocal. The Master then sets one **KEY** band for each of the vocal's ranges: a bell at the range's centre, no static gain, DEPTH -2 to -6 dB (deeper the more the track covers the vocal), THRESHOLD 8 dB. KEY bands listen to the sidechain. They cut while the vocal sings in their range, hold through the quieter words, and let go about half a second after a line ends.
+**The dynamic pocket (The Freak).** Put The Freak on that track after The Servant, or on a bus that carries several of them, and send the lead vocal (or the lead vocal bus) to The Freak's sidechain (in most DAWs, a sidechain button or menu in the plugin window, where you pick the vocal). The Master then sets one **KEY** band for each of the vocal's ranges: a bell at the range's centre, no static gain, DEPTH -2 to -6 dB (deeper the more the track covers the vocal), THRESHOLD 8 dB. KEY bands listen to the sidechain. They cut while the vocal sings in their range, hold through the quieter words, and let go about half a second after a line ends.
 
 **The fixed pocket (The Servant).** Until The Freak is there and hears the vocal, the track's Servant makes a smaller, fixed cut instead (1 - 3 dB, on top of any tone move). As soon as a keyed Freak covers the track and UPDATE runs, the fixed pocket goes away. The lead guitar's pocket in the rhythm guitars is always the fixed one, because The Freak listens to one sidechain, and that's the vocal.
 
@@ -350,13 +350,13 @@ Flatliner is an auto leveler (*Level the Field*): it levels the track for you, p
 - **GATE**: between the gaps and the quietest words, so breaths and room noise aren't pushed up.
 - **RIDE**: on. LOOKAHEAD, MUSIC and OUTPUT stay as you set them.
 
-**ARA: Flatliner on the clip itself.** In a DAW with ARA (Studio Pro, Logic, Cubase, Reaper and others), you can apply Flatliner to the vocal clip instead of inserting it on the track. In Studio Pro, drag Flatliner from the browser onto the clip. It then reads the whole take within seconds, without playing it, and plans the ride with the whole take in view:
+**ARA: Flatliner on the clip itself.** In a DAW with ARA, you can apply Flatliner to the vocal clip instead of inserting it on the track (usually by dragging it from the plugin browser onto the clip). It then reads the whole take within seconds, without playing it, and plans the ride with the whole take in view:
 
 - **Sections from the first word.** It finds where a section changes, so a chorus has its own level from its first word instead of a few seconds in.
 - **No latency.** Every move is planned ahead, so the level is already there when a word starts, with no lookahead.
 - **No pumping.** It knows where the breaths and gaps are, holds the level through them, and glides to the next phrase's level just before it starts.
 
-The knobs work as usual, and turning one re-plans at once. THE LINE shows the whole take with the planned ride and a marker where playback is. If you comp, trim or move the clip, Flatliner reads it again by itself. MUSIC works in live mode only, since a clip has no sidechain. In a DAW without ARA (Ableton Live), Flatliner works in live mode, first on each track.
+The knobs work as usual, and turning one re-plans at once. THE LINE shows the whole take with the planned ride and a marker where playback is. If you comp, trim or move the clip, Flatliner reads it again by itself. MUSIC works in live mode only, since a clip has no sidechain. In a DAW without ARA, Flatliner works in live mode, first on each track.
 
 A lead that Flatliner levels doesn't also get The Servant's compressor for its jumps. Without Flatliner, The Master asks for it when the lead swings more than about 10 dB, on each of the lead's tracks. Backing vocals that swing get a gentle Flatliner (RANGE 3 dB) on each of their tracks, so they stay under the lead.
 
@@ -410,7 +410,7 @@ Updated genre profiles may be posted on castledangermusic.com as a profile pack 
 
 | You see | What to do |
 | --- | --- |
-| A plugin won't load or appear in your DAW | Quit the DAW, run the Mix System installer again (on a Mac it clears the download flag and resets the Audio Unit cache), then rescan. In Fender Studio Pro, rescan from the plug-in manager and restart |
+| A plugin won't load or appear in your DAW | Quit the DAW, run the Mix System installer again (on a Mac it clears the download flag and resets the Audio Unit cache), then rescan from your DAW's plug-in manager and restart the DAW |
 | A plugin says NOT LINKED TO THE MASTER | Check The Master is open on the master bus and every plugin is at the version in the Overview table. Close and reopen the plugin window |
 | A prescribed plugin shows NOT FOUND: ADD IT | Put it on the master bus before The Master. If you have two copies open, play a few seconds so The Master can tell which one is on the bus |
 | The order shows as wrong | Drag the plugins into the order the prescription lists, then play a few seconds |
@@ -418,7 +418,7 @@ Updated genre profiles may be posted on castledangermusic.com as a profile pack 
 | The main button says UPDATE | A plugin was added to or removed from a track since the prescription. Press UPDATE (play the song first if it's a new Servant) |
 | The Servant says WAITING | The Master isn't on the master bus, or the session isn't playing yet |
 | A Flatliner plan says "not enough heard yet" | Play the song after RESET; it needs at least 5 seconds of the lead |
-| Low Blow says NO KICK ON THE SIDECHAIN | Send the kick track to Low Blow's sidechain input. In Fender Studio Pro, click the sidechain button in Low Blow's window and pick the kick track, or add a send on the kick channel with Low Blow as the destination |
+| Low Blow says NO KICK ON THE SIDECHAIN | Send the kick track to Low Blow's sidechain input: use the sidechain button or menu in Low Blow's window and pick the kick track, or add a send on the kick channel with Low Blow as the destination |
 | The genre guess looks wrong | Pick the genre you're aiming at yourself, or make a My Profile from songs you like |
 | The result is too loud or too quiet | Play it through and press REFINE. Repeat once if needed |
 | The result is much quieter than records in my genre | That's OUTPUT at -6 dB, the default and our recommendation: it leaves headroom for a separate mastering step, where the loudness is set. For a release-ready file straight from the mix, switch OUTPUT to -1 dB at the top of THE CURE |
