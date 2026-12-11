@@ -14,7 +14,12 @@ grep -v '^#' plugins.txt | while read -r repo prefix rest; do
   echo "$repo: $zip"
   curl -fsSL -o "dl/$OS/$zip" -H "Accept: application/vnd.github.raw" -H "Authorization: Bearer ${GITHUB_TOKEN:-}" \
        "https://api.github.com/repos/etoney/$repo/contents/$zip?ref=$BR"
-  (cd "stage/$OS" && unzip -q -o "../../dl/$OS/$zip")
+  # unzip keeps macOS permissions and symlinks; GitHub's Windows image no longer ships it, so fall back to Python there
+  if command -v unzip >/dev/null 2>&1; then
+    (cd "stage/$OS" && unzip -q -o "../../dl/$OS/$zip")
+  else
+    python3 -c "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" "dl/$OS/$zip" "stage/$OS"
+  fi
   [ -d "stage/$OS/$prefix" ] || { echo "::error::$zip has no $prefix/ folder"; exit 1; }
   echo "$prefix $ver $name" >> "versions-$OS.txt"
 done
