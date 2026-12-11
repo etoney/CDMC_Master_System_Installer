@@ -21,7 +21,7 @@ Do this before any Mix System plugin goes on. The Master and The Servants judge 
 | The Servant | On **every** track you want balanced, after your amp sim and tone effects, before reverb and delay | Name the track so The Servant can set its **ROLE** ("Lead Vox", "BG Vox", "Rhythm Gtr L", "Kick"; see the naming table under The Servant), or pick the ROLE yourself (top right) |
 | The Master | **Last** on the master bus, with nothing after it | Choose the genre (AUTO works). Leave OUTPUT at -6 dB (recommended) and master separately; -1 dB gives a finished master straight from the mix |
 
-That's all to start with. The other plugins (The Freak, Cutthroat, Dominatrix, Dead Air, Flatliner, Low Blow) go on only where The Master asks for them. Each one links to The Master by itself; there is nothing to connect.
+That's all to start with. The other plugins (The Freak, Cutthroat, Dominatrix, Dead Air, Flatliner, Low Blow, Afterlife) go on only where The Master asks for them, or where you want them. Each one links to The Master by itself; there is nothing to connect.
 
 ### 3. Play the song
 
@@ -49,8 +49,9 @@ The Master listens to your mix while you're still mixing, compares it with your 
 | Dead Air | 2.4.0 | Guitar and bass tracks, right after the amp sim | Removes hum and amp noise between notes |
 | Flatliner | 1.4.2 | Each lead or backing vocal track (or lead guitar), on the clip (ARA) or first on the track | Auto leveler: evens out the words; louder sections stay louder |
 | Low Blow | 1.1.0 | Bass track, with the kick on its sidechain | Ducks the bass under each kick so they stop fighting |
+| Afterlife | 1.2.0 | A vocal, drum or guitar track or bus (when you want reverb) | Reverb + delay: The Master sets the reverb's space, decay, pre-delay and send to match your reference; your delay stays yours |
 
-The Mix System installer puts all eight on your computer at these versions, and they link to each other by themselves. Everything runs offline, on your computer only.
+The Mix System installer puts all nine on your computer at these versions, and they link to each other by themselves. Everything runs offline, on your computer only.
 
 ## Install and set up
 

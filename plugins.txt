@@ -7,3 +7,4 @@ dominatrix      Dominatrix   Dominatrix                    Glue, colour, stereo 
 buzzkill        DeadAir      Dead Air                      Amp hum and noise remover (guitar and bass tracks)
 flatliner       Flatliner    Flatliner                     Auto leveler (lead vocal or lead)
 low_blow        LowBlow      Low Blow                      Kick/bass ducker (bass track, kick on the sidechain)
+afterlife       Afterlife    Afterlife                     Reverb + delay (vocals, drums, guitars or a bus; The Master matches the reverb)
