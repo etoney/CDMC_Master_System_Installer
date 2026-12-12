@@ -41,14 +41,14 @@ The Master listens to your mix while you're still mixing, compares it with your 
 
 | Plugin | Version | Goes on | What it does in the system |
 | --- | --- | --- | --- |
-| The Master | 1.16.0 | Master bus, last | Analyses the mix, prescribes plugins, sets them, explains why |
-| The Freak | 1.2.0 | Master bus, first (when prescribed); guitars or a guitar bus, to unmask the vocal | Dynamic EQ: cuts the ranges that jump out, or makes room for the vocal while it sings |
-| Cutthroat | 1.4.0 | Master bus, before Dominatrix; also drum tracks | Shaves the peaks that stick out |
-| Dominatrix | 1.4.1 | Master bus, before The Master; also a thin bass | Glue, colour, stereo; peaks held at -6 dB, or loudness into a -1 dB ceiling |
-| The Servant | 0.10.0 | Every track you want balanced | Clean-up, resonance control, de-essing and a transient shaper; runs The Master's tone, compression and level |
-| Dead Air | 2.4.0 | Guitar and bass tracks, right after the amp sim | Removes hum and amp noise between notes |
-| Flatliner | 1.4.2 | Each lead or backing vocal track (or lead guitar), on the clip (ARA) or first on the track | Auto leveler: evens out the words; louder sections stay louder |
-| Low Blow | 1.1.0 | Bass track, with the kick on its sidechain | Ducks the bass under each kick so they stop fighting |
+| The Master | 1.23.0 | Master bus, last | Analyses the mix, prescribes plugins, sets them, explains why |
+| The Freak | 1.4.0 | Master bus, first (when prescribed); guitars or a guitar bus, to unmask the vocal | Dynamic EQ: cuts the ranges that jump out, or makes room for the vocal while it sings |
+| Cutthroat | 1.6.0 | Master bus, before Dominatrix; also drum tracks | Shaves the peaks that stick out |
+| Dominatrix | 1.6.0 | Master bus, before The Master; also a thin bass | Glue, colour, stereo; peaks held at -6 dB, or loudness into a -1 dB ceiling |
+| The Servant | 0.11.0 | Every track you want balanced | Clean-up, resonance control, de-essing and a transient shaper; runs The Master's tone, compression and level |
+| Dead Air | 2.6.0 | Guitar and bass tracks, right after the amp sim, or on the clip (ARA) | Removes hum and amp noise between notes |
+| Flatliner | 1.6.1 | Each lead or backing vocal track (or lead guitar), on the clip (ARA) or first on the track | Auto leveler: evens out the words; louder sections stay louder |
+| Low Blow | 1.3.0 | Bass track, with the kick on its sidechain | Ducks the bass under each kick so they stop fighting |
 | Afterlife | 1.2.0 | A vocal, drum or guitar track or bus (when you want reverb) | Reverb + delay: The Master sets the reverb's space, decay, pre-delay and send to match your reference; your delay stays yours |
 
 The Mix System installer puts all nine on your computer at these versions, and they link to each other by themselves. Everything runs offline, on your computer only.
@@ -109,7 +109,7 @@ Every plugin finds The Master by itself over Castle Danger Link, a local connect
 
 ### REBEL: when you want it your way
 
-The Freak, Cutthroat, Dominatrix, Dead Air, Flatliner and Low Blow each have a **REBEL** switch next to the link lamp. With REBEL on, The Master keeps its hands off that plugin: nothing it sends (PRESCRIBE, APPLY, UPDATE, REFINE or START OVER) changes a setting there. It still hears what the plugin does, so the report and the prescription allow for it, and it plans the rest of the mix around it.
+The Freak, Cutthroat, Dominatrix, Dead Air, Flatliner, Low Blow and Afterlife each have a **REBEL** switch next to the link lamp. With REBEL on, The Master keeps its hands off that plugin: nothing it sends (PRESCRIBE, APPLY, UPDATE, REFINE or START OVER) changes a setting there. It still hears what the plugin does, so the report and the prescription allow for it, and it plans the rest of the mix around it.
 
 The Servant has no REBEL: it is how The Master balances your tracks, so it always follows The Master. To keep a sound you dialled in by hand, use its LOCK on TONE EQ or RESONANCE; The Master still sets that track's level and compression. To leave a track completely alone, leave The Servant off it.
 
@@ -337,6 +337,8 @@ Dead Air learns your amp's noise by itself. The Master sets only how quickly it 
 **Where it goes is found for you.** The Master hears hum in the finished mix; each Servant listens to its own track's quiet parts (count-ins, gaps, endings) for 50 or 60 Hz hum and noise. So The Master asks for Dead Air only on the tracks whose Servant hears hum, and names them under YOUR TRACKS. A Dead Air on a track whose noise is far too quiet to hear shows **CLEAN, NOTHING TO REMOVE**. If the mix hums but no Servant hears it, the hum is on a track without The Servant: put one there.
 
 The log gives the track's noise floor and the hum as the reason. Leave a second of silence (nobody playing) so Dead Air can learn the noise.
+
+**On the clip (ARA).** In Studio Pro you can drag Dead Air onto the guitar clip itself instead (Logic, Cubase and Reaper: add it as an ARA extension). It then reads the whole take first and learns the noise from its longest quiet stretch, so the hum is gone from the very first gap, with no latency. The Master sets it the same way.
 
 ### Flatliner (lead vocal or lead instrument)
 
